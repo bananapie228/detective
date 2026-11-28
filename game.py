@@ -1,4 +1,5 @@
 from models import Case, Evidence, Fact, Suspect
+from prompt import build_system_prompt
 
 
 class Game:
@@ -28,6 +29,11 @@ class Game:
             f for f in self._suspects[suspect_id].facts
             if (f.after is None or f.after in shown) and (f.until is None or f.until not in shown)
         ]
+
+    def system_prompt(self, suspect_id: str) -> str:
+        s = self.get_suspect(suspect_id)
+        facts = [f.text for f in self.visible_facts(suspect_id)]
+        return build_system_prompt(s.name, s.role, s.persona, self.case.intro, facts)
 
     def show(self, suspect_id: str, evidence_id: str) -> list[str]:
         """Предъявить улику. Возвращает id улик, которые открылись впервые."""

@@ -4,7 +4,8 @@ from pydantic import BaseModel, ConfigDict, model_validator
 
 class Strict(BaseModel):
     # опечатка в YAML (например, "untill") должна падать, а не молча игнорироваться
-    model_config = ConfigDict(extra="forbid")
+    # str_strip_whitespace: YAML-блоки `>` оставляют \n в конце текста
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
 class Fact(Strict):

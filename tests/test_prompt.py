@@ -59,17 +59,17 @@ def test_solution_not_in_prompt(game):
 
 def test_show_changes_only_that_suspects_prompt(game):
     before = {s.id: game.system_prompt(s.id) for s in game.case.suspects}
-    game.show("denis", "access_log")
-    assert game.system_prompt("denis") != before["denis"]
-    assert game.system_prompt("marina") == before["marina"]
-    assert game.system_prompt("artem") == before["artem"]
+    game.show("dauren", "access_log")
+    assert game.system_prompt("dauren") != before["dauren"]
+    assert game.system_prompt("madina") == before["madina"]
+    assert game.system_prompt("arman") == before["arman"]
 
 
 def test_prompt_has_persona_and_intro(game):
-    prompt = game.system_prompt("marina")
-    marina = game.get_suspect("marina")
-    assert marina.name in prompt
-    assert marina.persona in prompt
+    prompt = game.system_prompt("madina")
+    madina = game.get_suspect("madina")
+    assert madina.name in prompt
+    assert madina.persona in prompt
     assert game.case.intro in prompt
 
 

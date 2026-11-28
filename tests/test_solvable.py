@@ -23,23 +23,23 @@ def test_every_evidence_reachable(game):
 
 
 def test_walkthrough(game):
-    assert game.show("denis", "access_log") == ["calendar", "stream"]
-    assert game.show("marina", "access_log") == ["taxi", "offer"]
-    ok, message = game.accuse("artem", ["parking_cam", "parking_list", "access_log", "calendar"])
+    assert game.show("dauren", "access_log") == ["calendar", "stream"]
+    assert game.show("madina", "access_log") == ["taxi", "offer"]
+    ok, message = game.accuse("arman", ["parking_cam", "parking_list", "access_log", "calendar"])
     assert ok, message
 
 
-def test_calendar_closed_until_denis_confronted(game):
+def test_calendar_closed_until_dauren_confronted(game):
     with pytest.raises(ValueError):
-        game.accuse("artem", ["parking_cam", "parking_list", "access_log", "calendar"])
-    game.show("artem", "access_log")  # Артёму показали, но календарь открывает только Денис
+        game.accuse("arman", ["parking_cam", "parking_list", "access_log", "calendar"])
+    game.show("arman", "access_log")  # Арману показали, но календарь открывает только Даурен
     assert "calendar" not in game.opened
 
 
 def test_innocents_cannot_be_convicted(game):
-    game.show("denis", "access_log")
-    game.show("marina", "access_log")
+    game.show("dauren", "access_log")
+    game.show("madina", "access_log")
     everything = sorted(game.opened)
-    for innocent in ["denis", "marina"]:
+    for innocent in ["dauren", "madina"]:
         ok, _ = game.accuse(innocent, everything)
         assert not ok

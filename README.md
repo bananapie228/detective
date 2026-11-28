@@ -1,5 +1,7 @@
 # Допрос
 
+[![tests](https://github.com/bananapie228/detective/actions/workflows/tests.yml/badge.svg)](https://github.com/bananapie228/detective/actions/workflows/tests.yml)
+
 Текстовая детективная игра в терминале. Ты допрашиваешь подозреваемых, их роли играет LLM, а улики ты предъявляешь сам.
 
 ```
